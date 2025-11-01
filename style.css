@@ -1,0 +1,939 @@
+body {
+    height: 1024px;
+    background-color: black;
+    background-image: url('image/bg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 145px;
+    background-attachment: scroll;
+    margin: 0;
+    padding: 0;
+}
+
+.space-grotesk-font {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.inter-font {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===== DESKTOP STYLES ONLY (496px and above) ===== */
+@media (min-width: 496px) {
+    
+    
+    /* Main container */
+    .main-container {
+        height: calc(100% - 47px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 166px;
+        margin-top: -35px;
+    }
+    
+    /* Background blur element */
+    .background-blur {
+        position: absolute;
+        top: 0;
+        margin-left: auto;
+        margin-right: auto;
+        width: 1346px;
+        height: 940px;
+        padding: 0 61px;
+        z-index: -1;
+    }
+    
+    /* Logo section */
+    .logo-section {
+        padding-left: 20px;
+        padding-top: 20px;
+        position: relative;
+        z-index: 3;
+    }
+    
+    /* Lock icon */
+    .lock-icon {
+        z-index: -2;
+        width: 222px;
+        height: 278px;
+    }
+    
+    /* Headings */
+    .main-heading {
+        
+        font-size: 32px;
+        line-height: 41px;
+
+        color: white;
+        font-weight: bold;
+        margin-bottom: -10px;
+    }
+    
+    .sub-heading {
+
+        font-size: 25px;
+        line-height: 32px;
+
+        color: white;
+        font-weight: bold;
+    }
+    
+    .description {
+
+        font-size: 16px;
+        line-height: 24px;
+        
+        width: 389px;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 400;
+        margin-top: 20px;
+        margin-bottom: 50px;
+        text-align: center;
+    }
+    
+    /* Form elements */
+    .form-input {
+        width: 389px;
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.5);
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 16px;
+        line-height: 30px;
+        outline: none;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+    }
+    
+    .form-input:focus {
+        box-shadow: none;
+        outline: none;
+    }
+    
+    .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .name-input {
+        /* Additional name input styles if needed */
+    }
+    
+    .email-input {
+        margin-top: 14px;
+        margin-bottom: 30px;
+    }
+    
+    /* CTA Button */
+    .cta-button {
+        width: 389px;
+        line-height: 30px;
+        margin-bottom: 10px;
+
+        background-color: white;
+        padding: 16px 40px;
+        border-radius: 12px;
+        font-size: 22px;
+        font-weight: 500;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+        border: none;
+        cursor: pointer;
+    }
+    
+    /* Footer text */
+    .patent-text {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.02em;
+        color: #BDBDBD;
+        text-transform: uppercase;
+    }
+    
+    .copyright {
+        font-size: 12px;
+        color: #888888;
+        font-weight: 400;
+        line-height: 18px;
+        width: 100%;
+        text-align: center;
+        padding-bottom: 20px;
+        text-transform: uppercase;
+    }
+    .drumlatch{
+        width: 185px;
+        height: 30.7px;
+
+    }
+}
+
+/* ===== DESKTOP STYLES ONLY (548px and above) ===== */
+@media (min-width: 548px) {
+    
+    
+    /* Main container */
+    .main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: calc(100% - 47px);
+        padding-bottom: 166px;
+        margin-top: -35px;
+    }
+    
+    /* Background blur element */
+    .background-blur {
+        position: absolute;
+        top: 0;
+        margin-left: auto;
+        margin-right: auto;
+        width: 1346px;
+        height: 940px;
+        padding: 0 61px;
+        z-index: -1;
+    }
+    
+    /* Logo section */
+    .logo-section {
+        padding-left: 20px;
+        padding-top: 20px;
+        position: relative;
+        z-index: 3;
+    }
+    
+    /* Lock icon */
+    .lock-icon {
+        z-index: -2;
+        width: 222px;
+        height: 278px;
+    }
+    
+    /* Headings */
+    .main-heading {
+        
+        font-size: 37px;
+        line-height: 45px;
+
+        color: white;
+        font-weight: bold;
+        margin-bottom: -10px;
+        margin-top: -110px;
+    }
+    
+    .sub-heading {
+
+        font-size: 25px;
+        line-height: 36px;
+
+        color: white;
+        font-weight: bold;
+    }
+    
+    .description {
+
+        font-size: 18px;
+        line-height: 25px;
+        width: 451px;
+        margin-top: 12px;
+
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 400;
+        margin-bottom: 50px;
+        text-align: center;
+    }
+    
+    /* Form elements */
+    .form-input {
+        width: 389px;
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.5);
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 16px;
+        line-height: 30px;
+        outline: none;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+    }
+    
+    .form-input:focus {
+        box-shadow: none;
+        outline: none;
+    }
+    
+    .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .name-input {
+        /* Additional name input styles if needed */
+    }
+    
+    .email-input {
+        margin-top: 14px;
+        margin-bottom: 30px;
+    }
+    
+    /* CTA Button */
+    .cta-button {
+        width: 389px;
+        line-height: 30px;
+        margin-bottom: 10px;
+
+        background-color: white;
+        padding: 16px 40px;
+        border-radius: 12px;
+        font-size: 22px;
+        font-weight: 500;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+        border: none;
+        cursor: pointer;
+    }
+    
+    /* Footer text */
+    .patent-text {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.02em;
+        color: #BDBDBD;
+        text-transform: uppercase;
+    }
+    
+    .copyright {
+        font-size: 12px;
+        color: #888888;
+        font-weight: 400;
+        line-height: 18px;
+        width: 100%;
+        text-align: center;
+        padding-bottom: 20px;
+        text-transform: uppercase;
+    }
+    .drumlatch{
+        width: 185px;
+        height: 30.7px;
+
+    }
+}
+
+/* ===== DESKTOP STYLES ONLY (650px and above) ===== */
+@media (min-width: 650px) {
+    
+    
+    /* Main container */
+    .main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: calc(100% - 101px);
+        padding-bottom: 166px;
+        margin-top: -35px;
+    }
+    
+    /* Background blur element */
+    .background-blur {
+        position: absolute;
+        top: 0;
+        margin-left: auto;
+        margin-right: auto;
+        width: 1346px;
+        height: 940px;
+        padding: 0 61px;
+        z-index: -1;
+    }
+    
+    /* Logo section */
+    .logo-section {
+        padding-left: 30px;
+        padding-top: 30px;
+        position: relative;
+        z-index: 3;
+    }
+    
+    /* Lock icon */
+    .lock-icon {
+        z-index: -2;
+        width: 222px;
+        height: 278px;
+    }
+    
+    /* Headings */
+    .main-heading {
+        
+        font-size: 37px;
+        line-height: 45px;
+
+        color: white;
+        font-weight: bold;
+        margin-bottom: -10px;
+        margin-top: -110px;
+    }
+    
+    .sub-heading {
+
+        font-size: 25px;
+        line-height: 36px;
+
+        color: white;
+        font-weight: bold;
+    }
+    
+    .description {
+
+        font-size: 18px;
+        width: 451px;
+        line-height: 25px;
+        margin-top: 12px;
+        margin-bottom: 30px;
+
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 400;
+        text-align: center;
+    }
+    
+    /* Form elements */
+    .form-input {
+        width: 389px;
+
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.5);
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 16px;
+        line-height: 30px;
+        outline: none;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+    }
+    
+    .form-input:focus {
+        box-shadow: none;
+        outline: none;
+    }
+    
+    .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .name-input {
+        /* Additional name input styles if needed */
+    }
+    
+    .email-input {
+        margin-top: 14px;
+        margin-bottom: 30px;
+    }
+    
+    /* CTA Button */
+    .cta-button {
+        width: 389px;
+        line-height: 30px;
+
+        background-color: white;
+        padding: 16px 40px;
+        border-radius: 12px;
+        font-size: 22px;
+        font-weight: 500;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+        border: none;
+        cursor: pointer;
+
+        margin-bottom: 10px;
+    }
+    
+    /* Footer text */
+    .patent-text {
+        font-size: 10px;
+
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.02em;
+        color: #BDBDBD;
+        text-transform: uppercase;
+    }
+    
+    .copyright {
+        font-size: 12px;
+
+        color: #888888;
+        font-weight: 400;
+        line-height: 18px;
+        width: 100%;
+        text-align: center;
+        padding-bottom: 20px;
+        text-transform: uppercase;
+    }
+    .drumlatch{
+         width: 185px;
+        height: 30.7px;
+
+    }
+}
+
+/* ===== DESKTOP STYLES ONLY (750px and above) ===== */
+@media (min-width: 750px) {
+    
+   
+    
+    /* Main container */
+    .main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: calc(100% - 101px);
+        padding-bottom: 166px;
+        margin-top: -35px;
+    }
+    
+    /* Background blur element */
+    .background-blur {
+        position: absolute;
+        top: 0;
+        margin-left: auto;
+        margin-right: auto;
+        width: 1346px;
+        height: 940px;
+        padding: 0 61px;
+        z-index: -1;
+    }
+    
+    /* Logo section */
+    .logo-section {
+        padding-left: 80px;
+        padding-top: 50px;
+        position: relative;
+        z-index: 3;
+    }
+    
+     /* Logo section */
+    .logo-section {
+        padding-left: 40px;
+        padding-top: 40px;
+        position: relative;
+        z-index: 3;
+    }
+
+    
+    /* Headings */
+    .main-heading {
+
+        font-size: 50px;
+
+        color: white;
+        font-weight: bold;
+        line-height: 75px;
+        margin-bottom: -10px;
+        margin-top: -110px;
+    }
+    
+    .sub-heading {
+
+        font-size: 40px;
+
+        color: white;
+        font-weight: bold;
+        line-height: 65px;
+    }
+    
+    .description {
+
+        font-size: 22px;
+        width: 609px;
+
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 400;
+        margin-top: 20px;
+        margin-bottom: 50px;
+        line-height: 32px;
+        text-align: center;
+    }
+    
+    /* Form elements */
+    .form-input {
+        width: 613px;
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.5);
+        border-radius: 12px;
+        padding: 10px 16px;
+
+        font-size: 16px;
+        line-height: 30px;
+
+        outline: none;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+    }
+    
+    .form-input:focus {
+        box-shadow: none;
+        outline: none;
+    }
+    
+    .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .name-input {
+        /* Additional name input styles if needed */
+    }
+    
+    .email-input {
+        margin-top: 14px;
+        margin-bottom: 30px;
+    }
+    
+    /* CTA Button */
+    .cta-button {
+        width: 497px;
+        background-color: white;
+        padding: 16px 40px;
+        border-radius: 12px;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 33px;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+        border: none;
+        cursor: pointer;
+        margin-bottom: 20px;
+    }
+    
+    /* Footer text */
+    .patent-text {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.02em;
+        color: #BDBDBD;
+        text-transform: uppercase;
+    }
+    
+    .copyright {
+        font-size: 13px;
+        color: #888888;
+        font-weight: 400;
+        line-height: 18px;
+        width: 100%;
+        text-align: center;
+        padding-bottom: 20px;
+        text-transform: uppercase;
+    }
+ .drumlatch{
+        width: 200px;
+        height: 33.19px;
+
+    }
+}
+
+
+/* ===== DESKTOP STYLES ONLY (880px and above) ===== */
+@media (min-width: 880px) {
+    
+  
+    
+    /* Main container */
+    .main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: calc(100% - 111px);
+        padding-bottom: 166px;
+        margin-top: -35px;
+    }
+    
+    /* Background blur element */
+    .background-blur {
+        position: absolute;
+        top: 0;
+        margin-left: auto;
+        margin-right: auto;
+        width: 1346px;
+        height: 940px;
+        padding: 0 61px;
+        z-index: -1;
+    }
+    
+    /* Logo section */
+    .logo-section {
+        padding-left: 40px;
+        padding-top: 40px;
+        position: relative;
+        z-index: 3;
+    }
+
+    
+    /* Lock icon */
+    .lock-icon {
+        z-index: -2;
+        width: 222px;
+        height: 278px;
+    }
+    
+    /* Headings */
+    .main-heading {
+        font-size: 60px;
+        color: white;
+        font-weight: bold;
+        line-height: 75px;
+        margin-bottom: -10px;
+        margin-top: -110px;
+    }
+    
+    .sub-heading {
+        font-size: 50px;
+        color: white;
+        font-weight: bold;
+        line-height: 65px;
+    }
+    
+    .description {
+        font-size: 24px;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 400;
+        margin-top: 20px;
+        margin-bottom: 50px;
+        line-height: 32px;
+        width: 661px;
+        text-align: center;
+    }
+    
+    /* Form elements */
+    .form-input {
+        width: 613px;
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.5);
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 16px;
+        line-height: 30px;
+        outline: none;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+    }
+    
+    .form-input:focus {
+        box-shadow: none;
+        outline: none;
+    }
+    
+    .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .name-input {
+        /* Additional name input styles if needed */
+    }
+    
+    .email-input {
+        margin-top: 14px;
+        margin-bottom: 30px;
+    }
+    
+    /* CTA Button */
+    .cta-button {
+        width: 497px;
+        background-color: white;
+        padding: 16px 40px;
+        border-radius: 12px;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 33px;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+        border: none;
+        cursor: pointer;
+        margin-bottom: 20px;
+    }
+    
+    /* Footer text */
+    .patent-text {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.02em;
+        color: #BDBDBD;
+        text-transform: uppercase;
+    }
+    
+    .copyright {
+        font-size: 13px;
+        color: #888888;
+        font-weight: 400;
+        line-height: 18px;
+        width: 100%;
+        text-align: center;
+        padding-bottom: 20px;
+        text-transform: uppercase;
+    }
+    .drumlatch{
+        width: 200px;
+        height: 33.19px;
+
+    }
+}
+
+
+/* ===== DESKTOP STYLES ONLY (1100px and above) ===== */
+@media (min-width: 1100px) {
+    
+   
+    /* Main container */
+    .main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: calc(100% - 101px);
+        padding-bottom: 166px;
+        margin-top: -35px;
+    }
+    
+    /* Background blur element */
+    .background-blur {
+        position: absolute;
+        top: 0;
+        margin-left: auto;
+        margin-right: auto;
+        width: 1346px;
+        height: 940px;
+        padding: 0 61px;
+        z-index: -1;
+    }
+    
+    /* Logo section */
+    .logo-section {
+        padding-left: 80px;
+        padding-top: 50px;
+        position: relative;
+        z-index: 3;
+    }
+    
+    /* Lock icon */
+    .lock-icon {
+        z-index: -2;
+        width: 222px;
+        height: 278px;
+    }
+    
+    /* Headings */
+    .main-heading {
+        font-size: 70px;
+        color: white;
+        font-weight: bold;
+        line-height: 80px;
+        margin-bottom: -10px;
+        margin-top: -110px;
+    }
+    
+    .sub-heading {
+        font-size: 55px;
+        color: white;
+        font-weight: bold;
+        line-height: 70px;
+    }
+    
+    .description {
+        font-size: 26px;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 400;
+        margin-top: 20px;
+        margin-bottom: 50px;
+        line-height: 35px;
+        width: 661px;
+        text-align: center;
+    }
+    
+    /* Form elements */
+    .form-input {
+        width: 613px;
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.5);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 18px;
+        line-height: 32px;
+        outline: none;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+    }
+    
+    .form-input:focus {
+        box-shadow: none;
+        outline: none;
+    }
+    
+    .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .name-input {
+        /* Additional name input styles if needed */
+    }
+    
+    .email-input {
+        margin-top: 14px;
+        margin-bottom: 30px;
+    }
+    
+    /* CTA Button */
+    .cta-button {
+        width: 613px;
+        background-color: white;
+        padding: 20px 40px;
+        border-radius: 12px;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 32px;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+        border: none;
+        cursor: pointer;
+        margin-bottom: 20px;
+    }
+    
+    /* Footer text */
+    .patent-text {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0.02em;
+        color: #BDBDBD;
+        text-transform: uppercase;
+    }
+    
+    .copyright {
+        font-size: 13px;
+        color: #888888;
+        font-weight: 400;
+        line-height: 20px;
+        width: 100%;
+        text-align: center;
+        padding-bottom: 20px;
+        text-transform: uppercase;
+    }
+    .drumlatch{
+        width: 305px;
+        height: 50.61px;
+
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
