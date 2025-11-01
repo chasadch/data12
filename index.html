@@ -45,7 +45,7 @@ tailwind Css
     <body
         class="h-[1024px] bg-black bg-[url('image/bg.png')] bg-cover bg-no-repeat bg-[center_145px] bg-scroll">
         <!-- Background Blur -->
-        <div>
+        <div class="flex justify-center">
             <img class="background-blur" src="image/Ellipse 1.png"
                 alt="Background blur effect">
         </div>
@@ -110,7 +110,11 @@ tailwind Css
                         type="email"
                         id="emailInput" placeholder="Enter Your Email" required>
                 </div>
-
+                <div class="flex gap-[10px] ">
+                    <div class="w-[20px] h-[20px] border-[1px] rounded-[3px] border-[rgba(255,255,255,70%)] bg-[rgba(255,255,255,0%)]" type="checkbox" name="" id="">
+                </div>
+                <h5 class="patent-text space-grotesk-font">I want a demo when it launches.</h5>
+                </div>
                 <button type="submit"
                     class="cta-button space-grotesk-font">Claim Early
                     Access</button>
@@ -127,9 +131,6 @@ tailwind Css
                 class="text-red-400 text-center mt-4 inter-font">
                 Something went wrong. Please try again.
             </div>
-
-            <h5 class="patent-text space-grotesk-font">Patent-Pending Smart
-                Security for Laundry Spaces.</h5>
         </div>
 
         <h6 class="copyright inter-font">© 2025 Quotaquom LLC. All rights
