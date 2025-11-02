@@ -1,13 +1,16 @@
 body {
-    height: 1024px;
+    /* height: 1024px; */
     background-color: black;
     background-image: url('image/bg.png');
     background-size: cover;
     background-repeat: no-repeat;
-    background-position: center 145px;
-    background-attachment: scroll;
+    background-position: center center;
+    background-attachment: scroll; 
+    width: 100%;
+    height: 100%;
+
     margin: 0;
-    padding: 0;
+    padding: 0; 
 }
 
 
@@ -15,25 +18,18 @@ body {
     font-family: 'Inter', sans-serif;
 }
  
-/* ===== DESKTOP STYLES ONLY (393px and above) ===== */
-
-    
-     .lock{
-        width: 132px;
-        height: 188px;
-        z-index: -2;
-    }
     /* Main container */
     .main-container {
         width: 100%;
-        height: calc(100% - 47px);
+        /* height: calc(100% - 47px); */
+        height:fit-content;
+
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding-bottom: 166px;
-        margin-top: -160px;
-        padding: 0px 20px;
+        margin-top: 0px;
+        padding: 0px 20px 166px 20px;
     }
     .form-align{
         width: 100%;
@@ -41,12 +37,13 @@ body {
     /* Background blur element */
     .background-blur {
         position: absolute;
-        top: -288px;
-        margin-left: auto;
-        margin-right: auto;
-        width: 1346px;
-        height: 940px;
+        top: -100px;
+        margin: 0px auto;
+        width: 282px;
+        height: 282px;
         z-index: -1;
+        border-radius: 200px;
+         filter: blur(55px);
     }
     
     /* Logo section */
@@ -57,8 +54,12 @@ body {
         z-index: 3;
     }
   
-    /* Lock icon *
-    
+    /* Lock icon  */
+    .lock{
+        width: 169px;
+        height: 99px;
+        z-index: -2;
+    }
     /* Headings */
     .main-heading {
         
@@ -67,7 +68,7 @@ body {
         color: white;
         font-weight: bold;
         margin-bottom: -10px;
-        margin-top: -73px;
+        margin-top: -45px;
     }
     
     .sub-heading {
@@ -126,10 +127,6 @@ body {
         color: rgba(255, 255, 255, 0.5);
     }
     
-    .name-input {
-        /* Additional name input styles if needed */
-    }
-    
     .email-input {
         margin-top: 10px;
         margin-bottom: 24px;
@@ -163,8 +160,10 @@ body {
     }
     
     .copyright {
+        position: relativea;
+        bottom: 0px;
         font-size: 12px;
-        color: #888888;
+        color: #E2E2E2;
         font-weight: 400;
         line-height: 18px;
         width: 100%;
@@ -191,7 +190,14 @@ body {
 
 /* ===== DESKTOP STYLES ONLY (496px and above) ===== */
 @media (min-width: 496px) {
-    
+    .background-blur {
+    top: -94px;
+    width: 366.22px;
+    height: 265.6px;
+   
+    border-radius: 300px;
+    filter: blur(70px);
+}
    .name-input{
     margin-bottom: 14px;
    }
@@ -215,6 +221,7 @@ body {
         
         font-size: 32px;
         line-height: 41px;
+        margin-top: -77px;
 
        
     }
@@ -252,7 +259,9 @@ body {
 
 /* ===== DESKTOP STYLES ONLY (548px and above) ===== */
 @media (min-width: 548px) {
-    
+    .main-container{
+        margin-top: 0px;
+    }
     .drumLogo2{
         display: none;
       
@@ -315,8 +324,16 @@ body {
 
 /* ===== DESKTOP STYLES ONLY (650px and above) ===== */
 @media (min-width: 650px) {
-    
-    
+     .background-blur {
+                   top: -223px;
+        width: 450px;
+        height: 450px;
+        border-radius: 300px;
+        filter: blur(100px);
+}
+        .main-container {
+        margin-top: 0px;
+    }
 
     .lock {
         z-index: -2;
@@ -329,7 +346,7 @@ body {
         
         font-size: 37px;
         line-height: 45px;
-        margin-top: -100px;
+        margin-top: -107px;
     }
 
     
@@ -384,6 +401,9 @@ body {
 
 /* ===== DESKTOP STYLES ONLY (750px and above) ===== */
 @media (min-width: 750px) {
+         .main-container {
+        margin-top: 0px;
+    }
     .logo-section{
     padding-left: 40px;
     padding-top: 40px;
@@ -398,6 +418,7 @@ body {
 
         font-size: 50px;
         line-height: 75px;
+        margin-top: -118px;
     }
     
     .sub-heading {
@@ -448,7 +469,6 @@ body {
     
     .copyright {
         font-size: 13px;
-        color: #888888;
         font-weight: 400;
         line-height: 18px;
         width: 100%;
@@ -467,7 +487,18 @@ body {
 /* ===== DESKTOP STYLES ONLY (880px and above) ===== */
 @media (min-width: 880px) {
     
+    .check{
+        width: 18px;
+        height: 18px;
+
+    }
+  .patent-text {
+        font-size: 18px;
+  }
   
+  .email-input{
+    margin-top: 14px;
+  }
     .space{
         width: 613px;
 
@@ -479,19 +510,18 @@ body {
         align-items: center;
         justify-content: center;
         height: calc(100% - 111px);
-        padding-bottom: 166px;
-        margin-top: -35px;
+        margin-top: 0px;
     }
     
     /* Background blur element */
     .background-blur {
         position: absolute;
-        top: 0;
         margin-left: auto;
         margin-right: auto;
-        width: 1346px;
-        height: 940px;
+       width: 806px;
+        height: 806px;
         z-index: -1;
+                top: -595px;
     }
     
     /* Logo section */
@@ -517,7 +547,7 @@ body {
         font-weight: bold;
         line-height: 75px;
         margin-bottom: -10px;
-        margin-top: -110px;
+        margin-top: -116px;
     }
     
     .sub-heading {
@@ -582,7 +612,6 @@ body {
 
     .copyright {
         font-size: 13px;
-        color: #888888;
         font-weight: 400;
         line-height: 18px;
         width: 100%;
@@ -601,7 +630,11 @@ body {
 /* ===== DESKTOP STYLES ONLY (1100px and above) ===== */
 @media (min-width: 1100px) {
     
-   
+     .check{
+        width: 20px;
+        height: 20px;
+
+    }
     /* Main container */
     .main-container {
         display: flex;
@@ -609,18 +642,16 @@ body {
         align-items: center;
         justify-content: center;
         height: calc(100% - 101px);
-        padding-bottom: 166px;
-        margin-top: -35px;
+        margin-top: 0px;
     }
     
     /* Background blur element */
     .background-blur {
         position: absolute;
-        top: 0;
         margin-left: auto;
         margin-right: auto;
-        width: 1346px;
-        height: 940px;
+        width: 806px;
+        height: 806px;
         z-index: -1;
     }
     
@@ -716,7 +747,6 @@ body {
     
     .copyright {
         font-size: 13px;
-        color: #888888;
         font-weight: 400;
         line-height: 20px;
         width: 100%;
