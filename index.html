@@ -52,7 +52,9 @@ tailwind Css
 
         <!-- Logo Section -->
         <div class="logo-section">
-            <img src="/image/logo.svg" alt>
+           <img class="drumLogo1" src="/image/logo.svg" alt> 
+            <img class="drumLogo2" src="/image/logo2.svg" alt>
+
         </div>
 
         <!-- Main Content -->
@@ -101,23 +103,24 @@ tailwind Css
                 for laundromats, apartments & shared laundry spaces.</h4>
 
             <form id="earlyAccessForm"
-                class="flex flex-col items-start">
-                <div class="flex flex-col gap-[14px]">
-
-                    <input class="form-input name-input inter-font" type="text"
-                        id="nameInput" placeholder="Enter Your Name" required>
-                    <input class="form-input  inter-font"
+                class="flex flex-col  form-align">
+                <div class="flex flex-col space">
+                          <input class="form-input name-input inter-font" type="text"
+                           id="nameInput" placeholder="Enter Your Name" required>
+                            <input class="form-input  inter-font"
                         type="email"
                         id="emailInput" placeholder="Enter Your Email" required>
-                </div>
-                <div class="flex gap-[10px] mt-[14px] mb-[30px]">
-                    <div class="w-[20px] h-[20px] border-[1px] rounded-[3px] border-[rgba(255,255,255,70%)] bg-[rgba(255,255,255,0%)]" type="checkbox" name="" id="">
-                </div>
-                <h5 class="patent-text space-grotesk-font">I want a demo when it launches.</h5>
+                        <div class="flex w-[100%] gap-[10px] mt-[14px] email-input">
+                    <div class="w-[20px] h-[20px] border-[1px] rounded-[3px] border-[rgba(255,255,255,70%)] bg-[rgba(255,255,255,0%)]""></div>
+                <div class="patent-text inter-font">I want a demo when it launches.</div>
+
                 </div>
                 <button type="submit"
                     class="cta-button space-grotesk-font">Claim Early
                     Access</button>
+                </div>
+                
+                
             </form>
 
             <!-- Success Message -->
