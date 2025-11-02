@@ -105,22 +105,31 @@ tailwind Css
             <form id="earlyAccessForm"
                 class="flex flex-col  form-align">
                 <div class="flex flex-col space">
+
                           <input class="form-input name-input inter-font" type="text"
                            id="nameInput" placeholder="Enter Your Name" autocomplete="off" required>
+
                             <input class="form-input  inter-font" autocomplete="off"
-                        type="email"
-                        id="emailInput" placeholder="Enter Your Email" required>
+                        type="email" id="emailInput" placeholder="Enter Your Email" required>
+
                         <div class="flex w-[100%] items-center gap-[10px] mt-[14px] email-input">
                      
-   <input type="checkbox" class="w-[16px] h-[16px] border-[1px] rounded-[5px] border-[rgba(255,255,255,0.7)] bg-transparent checked:bg-green-500 checked:border-green-500 relative check" id="demo-request">
-  <label for="demo-request" class="patent-text inter-font cursor-pointer">
-    I want a demo when it launches.
-  </label>
+            
+                 <div class="check "type="checkbox" id="demo-request">
+                    <svg class="tick" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                     <path d="M3.33334 9.33331L5.66668 11.6666L12.6667 4.33331" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                     </svg>
+
+                 </div>
+                <label for="demo-request" class="patent-text inter-font cursor-pointer">
+                I want a demo when it launches.
+                </label>
 
                 </div>
                 <button type="submit"
                     class="cta-button space-grotesk-font">Claim Early
-                    Access</button>
+                    Access
+                </button>
                 </div>
                 
                 
@@ -143,5 +152,12 @@ tailwind Css
             reserved.</h6>
 
         <script src="app.js"></script>
+        <script>
+    const checkboxBtn = document.getElementById('demo-request');
+checkboxBtn.addEventListener('click', function() {
+    this.classList.toggle('checked');
+});
+
+</script>
     </body>
 </html>
