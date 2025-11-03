@@ -169,6 +169,11 @@ function displaySignups() {
             minute: '2-digit'
         });
         
+        const locationStr = [signup.city, signup.region, (signup.country_name || signup.country)]
+            .filter(Boolean)
+            .join(', ');
+        const ipStr = signup.ip || '';
+        
         row.innerHTML = `
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
                 ${globalIndex}
@@ -178,6 +183,12 @@ function displaySignups() {
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
                 ${escapeHtml(signup.email)}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                ${escapeHtml(locationStr || '-')}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                ${escapeHtml(ipStr || '-')}
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">
                 ${formattedDate}
@@ -208,8 +219,14 @@ function setupSearchListener() {
             filteredSignups = [...allSignups];
         } else {
             filteredSignups = allSignups.filter(signup => 
-                signup.name.toLowerCase().includes(searchTerm) ||
-                signup.email.toLowerCase().includes(searchTerm)
+                (signup.name || '').toLowerCase().includes(searchTerm) ||
+                (signup.email || '').toLowerCase().includes(searchTerm) ||
+                [signup.city, signup.region, (signup.country_name || signup.country)]
+                    .filter(Boolean)
+                    .join(', ')
+                    .toLowerCase()
+                    .includes(searchTerm) ||
+                (signup.ip || '').toLowerCase().includes(searchTerm)
             );
         }
         
@@ -251,14 +268,19 @@ function exportToCSV() {
     }
     
     // Create CSV content
-    const headers = ['#', 'Name', 'Email', 'Signup Date'];
+    const headers = ['#', 'Name', 'Email', 'Location', 'IP', 'Signup Date'];
     const csvRows = [headers.join(',')];
     
     allSignups.forEach((signup, index) => {
+        const locationStr = [signup.city, signup.region, (signup.country_name || signup.country)]
+            .filter(Boolean)
+            .join(', ');
         const row = [
             index + 1,
-            `"${signup.name.replace(/"/g, '""')}"`,
-            `"${signup.email.replace(/"/g, '""')}"`,
+            `"${String(signup.name || '').replace(/\"/g, '\"\"')}"`,
+            `"${String(signup.email || '').replace(/\"/g, '\"\"')}"`,
+            `"${String(locationStr || '').replace(/\"/g, '\"\"')}"`,
+            `"${String(signup.ip || '')}"`,
             `"${new Date(signup.created_at).toLocaleString()}"`
         ];
         csvRows.push(row.join(','));

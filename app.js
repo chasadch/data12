@@ -5,6 +5,56 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // Initialize Supabase client
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// Get geolocation from user's IP using public APIs (with graceful fallback)
+async function fetchGeoData() {
+    const withTimeout = (promise, ms = 3000) => {
+        return Promise.race([
+            promise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
+        ]);
+    };
+
+    // Try ipapi.co first
+    try {
+        const res = await withTimeout(fetch('https://ipapi.co/json/', { cache: 'no-store' }));
+        if (res.ok) {
+            const j = await res.json();
+            return {
+                ip: j.ip,
+                city: j.city,
+                region: j.region,
+                country: j.country_name || j.country,
+                country_code: j.country_code,
+                latitude: typeof j.latitude === 'number' ? j.latitude : parseFloat(j.latitude),
+                longitude: typeof j.longitude === 'number' ? j.longitude : parseFloat(j.longitude),
+                timezone: j.timezone,
+                source: 'ipapi.co'
+            };
+        }
+    } catch (_) { /* noop */ }
+
+    // Fallback: geojs.io
+    try {
+        const res = await withTimeout(fetch('https://get.geojs.io/v1/ip/geo.json', { cache: 'no-store' }));
+        if (res.ok) {
+            const j = await res.json();
+            return {
+                ip: j.ip,
+                city: j.city,
+                region: j.region,
+                country: j.country,
+                country_code: j.country_code,
+                latitude: typeof j.latitude === 'number' ? j.latitude : parseFloat(j.latitude),
+                longitude: typeof j.longitude === 'number' ? j.longitude : parseFloat(j.longitude),
+                timezone: j.timezone,
+                source: 'geojs.io'
+            };
+        }
+    } catch (_) { /* noop */ }
+
+    return null; // As a last resort, proceed without geo
+}
+
 // Form submission handler
 document.getElementById('earlyAccessForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -34,20 +84,50 @@ document.getElementById('earlyAccessForm').addEventListener('submit', async (e) 
     errorMessage.style.display = 'none';
     
     try {
-        // Insert data into Supabase
-        const { data, error } = await supabase
-            .from('early_access_signups')
-            .insert([
-                {
-                    name: name,
-                    email: email,
-                    created_at: new Date().toISOString()
-                }
-            ])
-            .select();
-        
-        if (error) {
-            throw error;
+        // Try to enrich with IP geolocation (non-blocking if it fails)
+        let geo = null;
+        try { geo = await fetchGeoData(); } catch (_) { geo = null; }
+
+        const basePayload = {
+            name: name,
+            email: email,
+            created_at: new Date().toISOString()
+        };
+
+        // Prefer inserting geo fields in the initial INSERT so no UPDATE permission is required
+        const payloadWithGeo = geo ? {
+            ...basePayload,
+            ip: geo.ip || null,
+            city: geo.city || null,
+            region: geo.region || null,
+            country: geo.country || null,
+            country_code: geo.country_code || null,
+            latitude: typeof geo.latitude === 'number' ? geo.latitude : null,
+            longitude: typeof geo.longitude === 'number' ? geo.longitude : null,
+            timezone: geo.timezone || null
+        } : basePayload;
+
+        // Upsert to gracefully handle duplicate emails and still update geo
+        let writeErr = null;
+        {
+            const { error } = await supabase
+                .from('early_access_signups')
+                .upsert([payloadWithGeo], { onConflict: 'email' });
+            writeErr = error || null;
+        }
+        if (writeErr) {
+            const msg = String(writeErr.message || writeErr);
+            const code = writeErr.code;
+            const isUnknownColumn = code === '42703' || /column .* does not exist/i.test(msg);
+            const isShapeMismatch = code === 'PGRST302' || /payload.*does not conform/i.test(msg);
+            if (isUnknownColumn || isShapeMismatch) {
+                const { error: retryErr } = await supabase
+                    .from('early_access_signups')
+                    .upsert([basePayload], { onConflict: 'email' });
+                if (retryErr) throw retryErr;
+            } else {
+                throw writeErr;
+            }
         }
         
         // Show success message
