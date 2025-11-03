@@ -1,5 +1,7 @@
 // Neon DB backend API configuration
-const API_URL = 'http://localhost:3000/api';
+const API_URL = window.location.hostname === 'localhost' 
+  ? 'http://localhost:3000/api' 
+  : '/api';
 
 // Form submission handler
 document.getElementById('earlyAccessForm').addEventListener('submit', async (e) => {

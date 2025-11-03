@@ -1,5 +1,7 @@
 // Neon DB backend API configuration
-const API_URL = 'http://localhost:3000/api';
+const API_URL = window.location.hostname === 'localhost' 
+  ? 'http://localhost:3000/api' 
+  : '/api';
 
 // Hardcoded Admin Credentials
 const ADMIN_EMAIL = 'admin@drumlatch.com';

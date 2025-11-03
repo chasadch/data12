@@ -227,8 +227,16 @@ app.get('/api/signups', async (req, res) => {
   }
 });
 
-initDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
+// Initialize DB and start server (or export for Vercel)
+if (process.env.VERCEL) {
+  // Vercel serverless mode - export app
+  initDB();
+  module.exports = app;
+} else {
+  // Local development mode - start server
+  initDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on http://localhost:${PORT}`);
+    });
   });
-});
+}
